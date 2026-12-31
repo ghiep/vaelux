@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   Package,
 } from 'lucide-react';
+import { formatIDR } from '../data/i18n';
 
 export default function AffiliatorDashboard({
   affiliator,
@@ -129,8 +130,8 @@ export default function AffiliatorDashboard({
               <span className="text-[10px] uppercase tracking-[0.2em]">Saldo Siap Cair</span>
               <Wallet className="w-4 h-4 text-[#F4843A]" />
             </div>
-            <p className="mt-3 font-serif text-4xl text-[#F4DFBB]">
-              €{(affiliator.balance || 0).toLocaleString()}
+            <p className="mt-3 font-serif text-3xl text-[#F4DFBB]">
+              {formatIDR(affiliator.balance || 0)}
             </p>
           </div>
 
@@ -242,7 +243,7 @@ export default function AffiliatorDashboard({
                           className="h-full w-full object-cover"
                         />
                         <span className="absolute top-3 right-3 rounded-full bg-[#F4843A] px-2.5 py-0.5 text-[10px] font-bold text-[#0A0807]">
-                          Komisi €{estCommission}/botol
+                          Komisi {formatIDR(estCommission)}/botol
                         </span>
                       </div>
                       <div className="p-5 flex-1 flex flex-col justify-between">
@@ -251,8 +252,8 @@ export default function AffiliatorDashboard({
                             <h3 className="font-serif text-2xl text-[#F4DFBB]">
                               {product.name}
                             </h3>
-                            <span className="text-xs text-[#98897B]">
-                              €{product.price}
+                            <span className="text-xs text-[#98897B] whitespace-nowrap">
+                              {formatIDR(product.price)}
                             </span>
                           </div>
                           <p className="mt-1.5 text-xs text-[#98897B] line-clamp-2">
@@ -294,7 +295,7 @@ export default function AffiliatorDashboard({
                 Ajukan Pencairan
               </p>
               <h3 className="font-serif text-3xl text-[#F4DFBB]">
-                Saldo Tersedia: €{affiliator.balance || 0}
+                Saldo Tersedia: {formatIDR(affiliator.balance || 0)}
               </h3>
 
               <div>
@@ -332,7 +333,7 @@ export default function AffiliatorDashboard({
                 disabled={!affiliator.balance || affiliator.balance <= 0}
                 className="btn-fire w-full inline-flex items-center justify-center gap-2 rounded-full py-3 text-xs cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <span>Cairkan €{affiliator.balance || 0}</span>
+                <span>Cairkan {formatIDR(affiliator.balance || 0)}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             </form>
@@ -359,7 +360,7 @@ export default function AffiliatorDashboard({
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="font-serif text-2xl text-[#F4DFBB]">
-                        €{pay.amount}
+                        {formatIDR(pay.amount)}
                       </span>
                       <span
                         className={`rounded-full px-3 py-1 text-[10px] uppercase tracking-wider ${

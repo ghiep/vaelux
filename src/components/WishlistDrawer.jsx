@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Heart, Plus } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
+import { formatIDR } from '../data/i18n';
 
 export default function WishlistDrawer({
   open,
@@ -86,7 +87,9 @@ export default function WishlistDrawer({
                         {product.name}
                       </button>
                     </div>
-                    <span className="text-sm text-[#F4DFBB]">€{product.price}</span>
+                    <span className="text-xs font-medium text-[#F4DFBB] whitespace-nowrap">
+                      {formatIDR(product.price)}
+                    </span>
                   </div>
                   <div className="mt-3 flex items-center gap-2">
                     <button

@@ -49,6 +49,9 @@ export default function Navbar({
   wishlistCount,
   onOpenWishlist,
   auth,
+  lang = 'id',
+  onToggleLang,
+  t,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -61,11 +64,11 @@ export default function Navbar({
   }, []);
 
   const navItems = [
-    { label: 'Home', path: 'home' },
-    { label: 'Engrave', path: 'engrave' },
-    { label: 'Products', path: 'products', hasDropdown: true },
-    { label: 'Story', path: 'story' },
-    { label: 'Contact', path: 'contact' },
+    { label: t?.nav?.home || 'Home', path: 'home' },
+    { label: t?.nav?.engrave || 'Engrave', path: 'engrave' },
+    { label: t?.nav?.products || 'Products', path: 'products', hasDropdown: true },
+    { label: t?.nav?.story || 'Story', path: 'story' },
+    { label: t?.nav?.contact || 'Contact', path: 'contact' },
   ];
 
   const isActive = (path) => {
@@ -83,14 +86,18 @@ export default function Navbar({
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
-          {/* Brand Logo */}
+          {/* Brand Logo (Ultra-HD White Transparent PNG) */}
           <button
             type="button"
             onClick={() => navigate({ page: 'home' })}
-            className="flex items-center gap-2.5 text-[#F4DFBB] hover:opacity-90 transition-opacity cursor-pointer"
+            className="flex items-center hover:opacity-90 transition-opacity cursor-pointer"
+            aria-label="VAELUX Home"
           >
-            <VaeluxLogoIcon className="w-5 h-6 text-[#F4DFBB]" />
-            <span className="font-serif text-2xl tracking-wide leading-none">Vaelux</span>
+            <img
+              src="/images/vaelux-logo-white.png"
+              alt="VAELUX"
+              className="h-6 sm:h-7 w-auto object-contain"
+            />
           </button>
 
           {/* Desktop Navigation */}
@@ -163,7 +170,33 @@ export default function Navbar({
           </nav>
 
           {/* Right Utilities */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3.5 sm:gap-4">
+            {/* Bilingual Switcher: ID | EN */}
+            <div className="inline-flex items-center rounded-full border border-[#F4DFBB]/18 bg-[#0A0807]/70 p-0.5 text-[10px] tracking-wider">
+              <button
+                type="button"
+                onClick={() => onToggleLang && onToggleLang('id')}
+                className={`rounded-full px-2 py-1 transition-colors cursor-pointer ${
+                  lang === 'id'
+                    ? 'bg-[#F4DFBB] text-[#0A0807] font-semibold'
+                    : 'text-[#98897B] hover:text-[#F4DFBB]'
+                }`}
+              >
+                ID
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleLang && onToggleLang('en')}
+                className={`rounded-full px-2 py-1 transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#F4DFBB] text-[#0A0807] font-semibold'
+                    : 'text-[#98897B] hover:text-[#F4DFBB]'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() =>
@@ -193,7 +226,7 @@ export default function Navbar({
                   ? 'Reseller'
                   : auth?.role === 'affiliator'
                   ? 'Affiliator'
-                  : 'Portal'}
+                  : t?.nav?.portal || 'Portal'}
               </span>
             </button>
 
@@ -203,7 +236,9 @@ export default function Navbar({
               className="flex items-center gap-1.5 text-[13px] text-[#F4DFBB] hover:text-[#F4843A] transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 sm:hidden" strokeWidth={1.6} />
-              <span>Bag({bagCount})</span>
+              <span>
+                {t?.nav?.bag || 'Bag'}({bagCount})
+              </span>
             </button>
 
             <button

@@ -14,6 +14,7 @@ export default function ProductsPage({
   wishlist,
   onToggleWishlist,
   onAddToBag,
+  t,
 }) {
   const [category, setCategory] = useState(initialFilter || 'All Perfumes');
   const [scent, setScent] = useState(initialScent || null);
@@ -74,15 +75,16 @@ export default function ProductsPage({
             onClick={() => navigate({ page: 'home' })}
             className="hover:text-[#F4DFBB] transition-colors cursor-pointer"
           >
-            Home
+            {t?.products?.breadcrumbHome || 'Home'}
           </button>
           <span>/</span>
-          <span className="text-[#F4DFBB]">Products</span>
+          <span className="text-[#F4DFBB]">{t?.products?.breadcrumbProducts || 'Products'}</span>
         </div>
 
         {/* Heading */}
         <h1 className="text-center font-serif text-5xl sm:text-6xl lg:text-7xl text-[#F4DFBB]">
-          Our <span className="serif-italic">Products</span>
+          {t?.products?.heading1 || 'Our'}{' '}
+          <span className="serif-italic">{t?.products?.heading2 || 'Products'}</span>
         </h1>
 
         {/* Pill Search Bar */}
@@ -91,7 +93,7 @@ export default function ProductsPage({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search a name, a note, a mood..."
+            placeholder={t?.products?.searchPlaceholder || 'Search a name, a note, a mood...'}
             className="w-full rounded-full border border-[#F4DFBB]/20 bg-[#120D0B] pl-6 pr-12 py-3.5 text-sm text-[#F4DFBB] placeholder:text-[#98897B]/75 focus:border-[#F4843A] focus:outline-none transition-colors"
           />
           {query ? (
@@ -198,18 +200,20 @@ export default function ProductsPage({
               VAELUX Collection
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl text-[#F4DFBB]">
-              Koleksi Parfum <span className="serif-italic">Sedang Disiapkan</span>
+              {t?.products?.emptyTitle1 || 'Koleksi Parfum'}{' '}
+              <span className="serif-italic">
+                {t?.products?.emptyTitle2 || 'Sedang Disiapkan'}
+              </span>
             </h2>
             <p className="mt-3 text-xs sm:text-sm text-[#98897B] max-w-md mx-auto leading-relaxed">
-              Belum ada parfum yang ditampilkan saat ini. Admin dapat langsung menambahkan
-              produk, mengatur harga, dan mengunggah foto botol melalui Portal Admin.
+              {t?.products?.emptyDesc}
             </p>
             <button
               type="button"
               onClick={() => navigate({ page: 'login' })}
               className="btn-fire mt-7 inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs cursor-pointer"
             >
-              <span>Kelola Produk di Portal Admin →</span>
+              <span>{t?.products?.manageInAdmin || 'Kelola Produk di Portal Admin →'}</span>
             </button>
           </div>
         ) : filteredProducts.length === 0 ? (

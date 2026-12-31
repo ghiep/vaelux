@@ -9,6 +9,7 @@ import {
   Sparkles,
   ShieldCheck,
 } from 'lucide-react';
+import { formatIDR } from '../data/i18n';
 
 export default function CheckoutPage({
   initialStep = 1,
@@ -18,6 +19,7 @@ export default function CheckoutPage({
   onClearBag,
   onRecordCustomerOrder,
   navigate,
+  t,
 }) {
   const [step, setStep] = useState(initialStep);
   const [shippingMethod, setShippingMethod] = useState('standard');
@@ -42,8 +44,8 @@ export default function CheckoutPage({
 
   const subtotal = bag.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const deliveryCost =
-    shippingMethod === 'express' ? 18 : subtotal >= 150 || subtotal === 0 ? 0 : 12;
-  const taxEstimate = Math.round(subtotal * 0.2 * 100) / 100;
+    shippingMethod === 'express' ? 45000 : subtotal >= 500000 || subtotal === 0 ? 0 : 25000;
+  const taxEstimate = Math.round(subtotal * 0.11);
   const total = subtotal + deliveryCost;
 
   const handleCompleteOrder = (e) => {
@@ -226,8 +228,8 @@ export default function CheckoutPage({
                                 {item.sizeLabel}
                               </p>
                             </div>
-                            <span className="text-base font-medium text-[#F4DFBB]">
-                              €{item.price * item.quantity}.00
+                            <span className="text-base font-medium text-[#F4DFBB] whitespace-nowrap">
+                              {formatIDR(item.price * item.quantity)}
                             </span>
                           </div>
 
@@ -403,13 +405,13 @@ export default function CheckoutPage({
                     {[
                       {
                         id: 'standard',
-                        title: 'Standard Atelier Delivery (3–5 days)',
-                        price: subtotal >= 150 ? 'Free' : '€12.00',
+                        title: 'Standard Delivery (3–5 days)',
+                        price: subtotal >= 500000 ? 'Gratis' : formatIDR(25000),
                       },
                       {
                         id: 'express',
                         title: 'Express Courier (1–2 days)',
-                        price: '€18.00',
+                        price: formatIDR(45000),
                       },
                     ].map((opt) => (
                       <button
@@ -580,7 +582,7 @@ export default function CheckoutPage({
                       type="submit"
                       className="btn-fire inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-xs sm:text-sm cursor-pointer"
                     >
-                      <span>Pay now €{total}.00</span>
+                      <span>{t?.checkout?.payNow || 'Pay now'} {formatIDR(total)}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -616,8 +618,8 @@ export default function CheckoutPage({
                         {item.engraving ? ` · “${item.engraving.line1}”` : ''}
                       </p>
                     </div>
-                    <span className="text-xs text-[#F4DFBB]">
-                      €{item.price * item.quantity}
+                    <span className="text-xs text-[#F4DFBB] whitespace-nowrap">
+                      {formatIDR(item.price * item.quantity)}
                     </span>
                   </div>
                 ))}
@@ -628,28 +630,30 @@ export default function CheckoutPage({
                   Pricing
                 </p>
                 <div className="flex justify-between text-[#98897B]">
-                  <span>Subtotal</span>
-                  <span className="text-[#F4DFBB]">€{subtotal}.00</span>
+                  <span>{t?.checkout?.subtotal || 'Subtotal'}</span>
+                  <span className="text-[#F4DFBB]">{formatIDR(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-[#98897B]">
-                  <span>Engraving</span>
-                  <span className="text-[#F4843A]">Complimentary</span>
+                  <span>{t?.checkout?.engraving || 'Engraving'}</span>
+                  <span className="text-[#F4843A]">{t?.checkout?.complimentary || 'Complimentary'}</span>
                 </div>
                 <div className="flex justify-between text-[#98897B]">
-                  <span>Delivery</span>
+                  <span>{t?.checkout?.delivery || 'Delivery'}</span>
                   <span className="text-[#F4DFBB]">
-                    {deliveryCost === 0 ? 'Free' : `€${deliveryCost}.00`}
+                    {deliveryCost === 0 ? t?.checkout?.free || 'Free' : formatIDR(deliveryCost)}
                   </span>
                 </div>
                 <div className="flex justify-between text-[#98897B]">
-                  <span>Included VAT (20%)</span>
-                  <span className="text-[#F4DFBB]/80">€{taxEstimate.toFixed(2)}</span>
+                  <span>{t?.checkout?.tax || 'Included VAT (11%)'}</span>
+                  <span className="text-[#F4DFBB]/80">{formatIDR(taxEstimate)}</span>
                 </div>
 
                 <div className="flex justify-between items-baseline border-t border-[#F4DFBB]/15 pt-4 mt-4 text-sm">
-                  <span className="text-[#F4DFBB] font-medium">Estimated Total</span>
+                  <span className="text-[#F4DFBB] font-medium">
+                    {t?.checkout?.estimatedTotal || 'Estimated Total'}
+                  </span>
                   <span className="font-serif text-3xl text-[#F4DFBB]">
-                    €{total}.00
+                    {formatIDR(total)}
                   </span>
                 </div>
               </div>

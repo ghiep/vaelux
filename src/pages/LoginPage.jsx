@@ -112,9 +112,12 @@ export default function LoginPage({
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0807] via-[#0A0807]/55 to-[#0A0807]/70" />
 
-          <div className="relative z-10 flex items-center gap-2.5 text-[#F4DFBB]">
-            <VaeluxLogoIcon className="w-5 h-6" />
-            <span className="font-serif text-2xl">Vaelux</span>
+          <div className="relative z-10 flex items-center">
+            <img
+              src="/images/vaelux-logo-white.png"
+              alt="VAELUX"
+              className="h-7 w-auto object-contain"
+            />
           </div>
 
           <div className="relative z-10">

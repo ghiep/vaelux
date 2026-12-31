@@ -25,6 +25,7 @@ import {
   saveToStorage,
   getInitialProducts,
 } from './data/store';
+import { TRANSLATIONS } from './data/i18n';
 
 export default function App() {
   const [route, setRoute] = useState({ page: 'home' });
@@ -42,11 +43,18 @@ export default function App() {
     loadFromStorage(STORAGE_KEYS.AFFILIATORS, DEFAULT_AFFILIATORS)
   );
   const [auth, setAuth] = useState(() => loadFromStorage(STORAGE_KEYS.AUTH, null));
+  const [lang, setLang] = useState(() => loadFromStorage(STORAGE_KEYS.LANG, 'id'));
 
   const [bag, setBag] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [toast, setToast] = useState(null);
+
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.id;
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.LANG, lang);
+  }, [lang]);
 
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.PRODUCTS, products);
@@ -393,6 +401,9 @@ export default function App() {
         wishlistCount={wishlist.length}
         onOpenWishlist={() => setWishlistOpen(true)}
         auth={auth}
+        lang={lang}
+        onToggleLang={setLang}
+        t={t}
       />
 
       <main className="flex-1">
@@ -404,6 +415,7 @@ export default function App() {
             wishlist={wishlist}
             onToggleWishlist={handleToggleWishlist}
             onAddToBag={handleAddToBag}
+            t={t}
           />
         )}
 
@@ -416,6 +428,7 @@ export default function App() {
             wishlist={wishlist}
             onToggleWishlist={handleToggleWishlist}
             onAddToBag={handleAddToBag}
+            t={t}
           />
         )}
 
@@ -427,6 +440,7 @@ export default function App() {
             wishlist={wishlist}
             onToggleWishlist={handleToggleWishlist}
             onAddToBag={handleAddToBag}
+            t={t}
           />
         )}
 
@@ -440,6 +454,7 @@ export default function App() {
             initialFont={route.initialFont}
             navigate={navigate}
             onAddToBag={handleAddToBag}
+            t={t}
           />
         )}
 
@@ -452,12 +467,13 @@ export default function App() {
             onClearBag={handleClearBag}
             onRecordCustomerOrder={handleRecordCustomerOrder}
             navigate={navigate}
+            t={t}
           />
         )}
 
-        {route.page === 'story' && <StoryPage navigate={navigate} />}
+        {route.page === 'story' && <StoryPage navigate={navigate} t={t} />}
 
-        {route.page === 'contact' && <ContactPage />}
+        {route.page === 'contact' && <ContactPage t={t} />}
 
         {route.page === 'login' && (
           <LoginPage
@@ -543,12 +559,13 @@ export default function App() {
           ))}
       </main>
 
-      {!isDashboardRoute && <Footer navigate={navigate} siteMedia={siteMedia} />}
+      {!isDashboardRoute && <Footer navigate={navigate} siteMedia={siteMedia} t={t} />}
 
       <Toast
         toast={toast}
         onViewBag={() => navigate({ page: 'checkout', step: 1 })}
         onDismiss={() => setToast(null)}
+        t={t}
       />
 
       <WishlistDrawer

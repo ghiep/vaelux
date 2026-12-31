@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Plus } from 'lucide-react';
 import { PRODUCTS, SCENT_TYPES } from '../data/products';
+import { formatIDR } from '../data/i18n';
 import CircularBadge from '../components/CircularBadge';
 import ProductCard from '../components/ProductCard';
 
@@ -38,6 +39,7 @@ export default function HomePage({
   wishlist,
   onToggleWishlist,
   onAddToBag,
+  t,
 }) {
   const [activeScent, setActiveScent] = useState(SCENT_TYPES[1]); // Woody default
   const [engravePreset, setEngravePreset] = useState(ENGRAVE_PRESETS[0]);
@@ -77,25 +79,25 @@ export default function HomePage({
           {/* Bottom Left */}
           <div className="hidden md:block">
             <p className="text-[10px] uppercase tracking-[0.26em] text-[#F4843A]">
-              Glorify Fragrance in You
+              {t?.hero?.eyebrow || 'Glorify Fragrance in You'}
             </p>
             <p className="mt-1.5 font-serif text-3xl leading-[1.08] text-[#F4DFBB]">
-              A scent <br />
-              <span className="serif-italic">that stays.</span>
+              {t?.hero?.titleLine1 || 'A scent'} <br />
+              <span className="serif-italic">{t?.hero?.titleLine2 || 'that stays.'}</span>
             </p>
           </div>
 
           {/* Bottom Center CTA */}
           <div className="flex flex-col items-center text-center">
             <p className="max-w-xs text-xs sm:text-[13px] leading-relaxed text-[#F4DFBB]/85 drop-shadow">
-              An extraordinary expression of individuality, captured in every drop.
+              {t?.hero?.subtitle}
             </p>
             <button
               type="button"
               onClick={() => navigate({ page: 'products' })}
               className="btn-fire mt-5 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-xs sm:text-sm tracking-wide cursor-pointer shadow-[0_0_32px_rgba(244,132,58,0.35)]"
             >
-              <span>Discover the fragrance</span>
+              <span>{t?.hero?.cta || 'Discover the fragrance'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -103,7 +105,7 @@ export default function HomePage({
           {/* Bottom Right Rotating Engraving Badge */}
           <div className="hidden md:flex justify-end">
             <CircularBadge
-              text="ENGRAVE YOUR STORY · ENGRAVE YOUR STORY · "
+              text={t?.hero?.badge || 'ENGRAVE YOUR STORY · ENGRAVE YOUR STORY · '}
               onClick={() => navigate({ page: 'engrave' })}
               size={104}
             />
@@ -396,7 +398,7 @@ export default function HomePage({
           <div className="mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-t border-[#F4DFBB]/15 pt-10">
             <div className="lg:col-span-5">
               <p className="text-[11px] uppercase tracking-[0.24em] text-[#F4843A]">
-                No. 01 · Eau de Parfum · €185
+                No. 01 · Eau de Parfum · {formatIDR(boisRouge.price)}
               </p>
               <h3 className="mt-2 font-serif text-4xl text-[#F4DFBB]">Bois Rouge</h3>
               <p className="mt-3 text-sm leading-relaxed text-[#F4DFBB]/75">

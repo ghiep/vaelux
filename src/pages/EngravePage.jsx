@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
+import { formatIDR } from '../data/i18n';
 
 const FONT_STYLES = [
   {
@@ -317,7 +318,7 @@ export default function EngravePage({
                         : 'border border-[#F4DFBB]/15 text-[#98897B] hover:text-[#F4DFBB]'
                     }`}
                   >
-                    {sz.label} — €{sz.price}
+                    {sz.label} — {formatIDR(sz.price)}
                   </button>
                 ))}
               </div>
@@ -339,7 +340,7 @@ export default function EngravePage({
                 className="btn-fire w-full inline-flex items-center justify-center gap-2 rounded-full py-4 px-6 text-sm cursor-pointer"
               >
                 <span>
-                  Add Engraved {product.name} to Bag — €{selectedSize.price}
+                  Add Engraved {product.name} to Bag — {formatIDR(selectedSize.price)}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </button>

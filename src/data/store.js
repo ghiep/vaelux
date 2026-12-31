@@ -4,9 +4,10 @@ export const STORAGE_KEYS = {
   PRODUCTS: 'vaelux_products_v2',
   SITE_MEDIA: 'vaelux_site_media_v2',
   ORDERS: 'vaelux_orders_v2',
-  RESELLERS: 'vaelux_resellers_v1',
-  AFFILIATORS: 'vaelux_affiliators_v1',
+  RESELLERS: 'vaelux_resellers_v2',
+  AFFILIATORS: 'vaelux_affiliators_v2',
   AUTH: 'vaelux_auth_v1',
+  LANG: 'vaelux_lang_v1',
 };
 
 export const SAMPLE_PRODUCTS = DEFAULT_SAMPLE_PRODUCTS;
@@ -31,7 +32,7 @@ export const DEFAULT_RESELLERS = [
     city: 'Jakarta, Indonesia',
     status: 'Active',
     joinedAt: '2026-03-14',
-    commissionEarned: 1420,
+    commissionEarned: 4250000,
   },
   {
     id: 'res-2',
@@ -45,7 +46,7 @@ export const DEFAULT_RESELLERS = [
     city: 'Seminyak, Bali',
     status: 'Active',
     joinedAt: '2026-01-22',
-    commissionEarned: 3180,
+    commissionEarned: 9850000,
   },
   {
     id: 'res-3',
@@ -59,7 +60,7 @@ export const DEFAULT_RESELLERS = [
     city: 'Surabaya, Indonesia',
     status: 'Active',
     joinedAt: '2026-08-05',
-    commissionEarned: 640,
+    commissionEarned: 1920000,
   },
 ];
 
@@ -75,12 +76,12 @@ export const DEFAULT_AFFILIATORS = [
     commissionRate: 12,
     clicks: 486,
     conversions: 19,
-    balance: 418,
-    totalEarned: 920,
+    balance: 1450000,
+    totalEarned: 3250000,
     status: 'Active',
     joinedAt: '2026-05-10',
     payouts: [
-      { id: 'PAY-1042', amount: 502, method: 'BCA ···· 4821', status: 'Paid', date: '2026-12-01' },
+      { id: 'PAY-1042', amount: 1800000, method: 'BCA ···· 4821', status: 'Paid', date: '2026-12-01' },
     ],
   },
   {
@@ -94,12 +95,12 @@ export const DEFAULT_AFFILIATORS = [
     commissionRate: 15,
     clicks: 1024,
     conversions: 41,
-    balance: 785,
-    totalEarned: 2150,
+    balance: 2650000,
+    totalEarned: 7450000,
     status: 'Active',
     joinedAt: '2026-02-18',
     payouts: [
-      { id: 'PAY-1019', amount: 1365, method: 'Mandiri ···· 9012', status: 'Paid', date: '2026-11-28' },
+      { id: 'PAY-1019', amount: 4800000, method: 'Mandiri ···· 9012', status: 'Paid', date: '2026-11-28' },
     ],
   },
 ];

@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { readImageFileAsDataUrl, DEFAULT_SITE_MEDIA } from '../data/store';
+import { formatIDR } from '../data/i18n';
 
 const PRESET_IMAGES = [
   { label: 'VAELUX Portrait', url: '/images/vaelux-portrait.webp' },
@@ -39,7 +40,7 @@ function createEmptyProduct(nextNumber) {
     number: `NO. ${String(nextNumber).padStart(2, '0')}`,
     name: '',
     subtitle: 'Eau de Parfum',
-    price: 195,
+    price: 485000,
     gender: 'Unisex',
     scentTypes: ['Woody'],
     tagline: 'An extraordinary expression of individuality, captured in every drop.',
@@ -318,7 +319,7 @@ export default function AdminDashboard({
               value: `${resellers.length} / ${affiliators.length}`,
               icon: Users,
             },
-            { label: 'Total Omzet', value: `€${totalRevenue.toLocaleString()}`, icon: Sparkles },
+            { label: 'Total Omzet', value: formatIDR(totalRevenue), icon: Sparkles },
           ].map((stat) => {
             const Icon = stat.icon;
             return (
@@ -472,8 +473,8 @@ export default function AdminDashboard({
                         <h3 className="font-serif text-2xl text-[#F4DFBB]">
                           {product.name}
                         </h3>
-                        <span className="text-sm font-medium text-[#F4843A]">
-                          €{product.price}
+                        <span className="text-sm font-medium text-[#F4843A] whitespace-nowrap">
+                          {formatIDR(product.price)}
                         </span>
                       </div>
                       <p className="text-[11px] text-[#98897B] mt-1">
@@ -632,8 +633,8 @@ export default function AdminDashboard({
                       <p className="text-[10px] uppercase tracking-widest text-[#98897B]">
                         Total
                       </p>
-                      <p className="font-serif text-2xl text-[#F4DFBB]">
-                        €{order.total}
+                      <p className="font-serif text-2xl text-[#F4DFBB] whitespace-nowrap">
+                        {formatIDR(order.total)}
                       </p>
                     </div>
 
@@ -746,7 +747,7 @@ export default function AdminDashboard({
                     <div className="mt-3 flex items-center gap-4 text-xs text-[#98897B]">
                       <span>Klik: {aff.clicks || 0}</span>
                       <span>Konversi: {aff.conversions || 0}</span>
-                      <span>Saldo: €{aff.balance || 0}</span>
+                      <span>Saldo: {formatIDR(aff.balance || 0)}</span>
                     </div>
 
                     {pendingPayouts.length > 0 && (
@@ -757,7 +758,7 @@ export default function AdminDashboard({
                             className="flex items-center justify-between gap-2 text-xs"
                           >
                             <span className="text-[#F4DFBB]">
-                              Cairkan €{pay.amount}
+                              Cairkan {formatIDR(pay.amount)}
                             </span>
                             <button
                               type="button"
@@ -916,7 +917,7 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.2em] text-[#98897B] mb-1.5">
-                    Harga (€) *
+                    Harga (Rp) *
                   </label>
                   <input
                     type="number"

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Heart, Plus } from 'lucide-react';
+import { formatIDR } from '../data/i18n';
 
 export default function ProductCard({
   product,
@@ -94,8 +95,8 @@ export default function ProductCard({
             <h3 className="font-serif text-[26px] leading-tight text-[#F4DFBB] group-hover:text-[#F6C59F] transition-colors">
               {product.name}
             </h3>
-            <span className="text-sm font-medium text-[#F4DFBB]">
-              €{product.price}
+            <span className="text-sm font-medium text-[#F4DFBB] whitespace-nowrap">
+              {formatIDR(product.price)}
             </span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[#98897B]">

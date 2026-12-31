@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function Toast({ toast, onViewBag, onDismiss }) {
+export default function Toast({ toast, onViewBag, onDismiss, t }) {
   if (!toast) return null;
 
   return (
@@ -16,7 +16,7 @@ export default function Toast({ toast, onViewBag, onDismiss }) {
 
         <div className="min-w-0 flex-1">
           <p className="text-[10px] uppercase tracking-[0.2em] text-[#F4843A]">
-            Added to bag
+            {t?.toast?.added || 'Added to bag'}
           </p>
           <p className="truncate text-xs text-[#F4DFBB]">
             {toast.name} · {toast.size}
@@ -32,7 +32,7 @@ export default function Toast({ toast, onViewBag, onDismiss }) {
           }}
           className="btn-fire shrink-0 rounded-full px-4 py-2 text-xs cursor-pointer"
         >
-          View bag
+          {t?.toast?.viewBag || 'View bag'}
         </button>
       </div>
     </div>

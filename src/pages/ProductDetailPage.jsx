@@ -13,6 +13,7 @@ import {
   Gift,
 } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
+import { formatIDR } from '../data/i18n';
 import ProductCard from '../components/ProductCard';
 
 export default function ProductDetailPage({
@@ -184,9 +185,9 @@ export default function ProductDetailPage({
             {/* Price */}
             <div className="mt-6 flex items-baseline gap-2">
               <span className="text-3xl font-medium text-[#F4DFBB]">
-                €{selectedSize.price}.00
+                {formatIDR(selectedSize.price)}
               </span>
-              <span className="text-xs text-[#98897B]">VAT included</span>
+              <span className="text-xs text-[#98897B]">PPN included</span>
             </div>
 
             {/* Size Radio Pills */}
@@ -323,7 +324,7 @@ export default function ProductDetailPage({
                 className="btn-fire flex-1 inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 text-sm cursor-pointer"
               >
                 <span>
-                  Add to bag — €{selectedSize.price * quantity}
+                  Add to bag — {formatIDR(selectedSize.price * quantity)}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -333,7 +334,7 @@ export default function ProductDetailPage({
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-[#98897B]">
               <div className="flex items-center gap-2">
                 <Truck className="w-3.5 h-3.5 text-[#F4843A] shrink-0" />
-                <span>Free delivery over €150</span>
+                <span>Free delivery over Rp 500.000</span>
               </div>
               <div className="flex items-center gap-2">
                 <Gift className="w-3.5 h-3.5 text-[#F4843A] shrink-0" />

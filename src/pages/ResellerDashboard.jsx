@@ -13,6 +13,7 @@ import {
   Share2,
   Percent,
 } from 'lucide-react';
+import { formatIDR } from '../data/i18n';
 
 export default function ResellerDashboard({
   reseller,
@@ -161,8 +162,8 @@ export default function ResellerDashboard({
               <span className="text-[10px] uppercase tracking-[0.2em]">Total Komisi</span>
               <Sparkles className="w-4 h-4 text-[#F4843A]" />
             </div>
-            <p className="mt-3 font-serif text-4xl text-[#F4DFBB]">
-              €{(reseller.commissionEarned || 0).toLocaleString()}
+            <p className="mt-3 font-serif text-3xl text-[#F4DFBB]">
+              {formatIDR(reseller.commissionEarned || 0)}
             </p>
           </div>
 
@@ -268,12 +269,12 @@ export default function ResellerDashboard({
                         <p className="text-xs text-[#98897B] mt-1">
                           {product.shortDescription}
                         </p>
-                        <div className="mt-4 flex items-baseline gap-2.5">
-                          <span className="text-xl font-medium text-[#F4843A]">
-                            €{wsPrice}
+                        <div className="mt-4 flex flex-wrap items-baseline gap-2">
+                          <span className="text-lg font-medium text-[#F4843A]">
+                            {formatIDR(wsPrice)}
                           </span>
                           <span className="text-xs text-[#98897B] line-through">
-                            €{product.price}
+                            {formatIDR(product.price)}
                           </span>
                           <span className="text-[10px] text-[#98897B]">/ botol</span>
                         </div>
@@ -285,7 +286,7 @@ export default function ResellerDashboard({
                           onClick={() => addToWholesaleCart(product, 5)}
                           className="btn-fire flex-1 rounded-full py-2.5 text-xs cursor-pointer"
                         >
-                          +5 pcs (€{wsPrice * 5})
+                          +5 pcs ({formatIDR(wsPrice * 5)})
                         </button>
                         <button
                           type="button"
@@ -329,7 +330,7 @@ export default function ResellerDashboard({
                             {item.name}
                           </p>
                           <p className="text-[11px] text-[#98897B]">
-                            €{item.price} × {item.qty} pcs
+                            {formatIDR(item.price)} × {item.qty} pcs
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -356,16 +357,16 @@ export default function ResellerDashboard({
                   <div className="border-t border-[#F4DFBB]/12 pt-4 space-y-2 text-xs">
                     <div className="flex justify-between text-[#98897B]">
                       <span>Harga Retail</span>
-                      <span className="line-through">€{wsRetailTotal}</span>
+                      <span className="line-through">{formatIDR(wsRetailTotal)}</span>
                     </div>
                     <div className="flex justify-between text-[#F4843A]">
                       <span>Hemat Mitra ({discount}%)</span>
-                      <span>-€{wsSavings}</span>
+                      <span>-{formatIDR(wsSavings)}</span>
                     </div>
                     <div className="flex justify-between items-baseline pt-3 border-t border-[#F4DFBB]/15">
                       <span className="text-sm text-[#F4DFBB]">Total PO</span>
-                      <span className="font-serif text-3xl text-[#F4DFBB]">
-                        €{wsTotal}
+                      <span className="font-serif text-2xl text-[#F4DFBB]">
+                        {formatIDR(wsTotal)}
                       </span>
                     </div>
                   </div>
@@ -417,7 +418,7 @@ export default function ResellerDashboard({
                   </div>
                   <div className="flex items-center gap-4">
                     <span className="font-serif text-2xl text-[#F4DFBB]">
-                      €{order.total}
+                      {formatIDR(order.total)}
                     </span>
                     <span className="rounded-full border border-[#F4843A]/40 bg-[#F4843A]/10 px-3.5 py-1 text-[11px] text-[#F4843A]">
                       {order.status}
