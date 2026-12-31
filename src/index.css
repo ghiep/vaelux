@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Monda", system-ui, -apple-system, sans-serif;
+  --font-roman: "Cinzel", Georgia, serif;
+  --font-mono: "Courier Prime", ui-monospace, monospace;
+
+  --color-noir: #0A0807;
+  --color-oxblood: #45090C;
+  --color-rouge: #7A171A;
+  --color-champagne: #F4DFBB;
+  --color-champagne-italic: #F6C59F;
+  --color-ember: #F4843A;
+  --color-ash: #98897B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0A0807;
+    color: #F4DFBB;
+    font-family: "Monda", system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #0A0807;
+    color: #F4DFBB;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Fire Gradient CTA */
+.btn-fire {
+  background: linear-gradient(90deg, #FFAE3C 0%, #EA561C 100%);
+  color: #160904;
+  font-weight: 500;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.btn-fire:hover {
+  box-shadow: 0 0 32px rgba(244, 132, 58, 0.5), 0 4px 16px rgba(234, 86, 28, 0.35);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-fire:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* Secondary Ghost / Champagne Buttons */
+.btn-ghost {
+  border: 1px solid rgba(244, 223, 187, 0.25);
+  color: #F4DFBB;
+  background: rgba(10, 8, 7, 0.6);
+  transition: all 0.28s ease;
+}
+
+.btn-ghost:hover {
+  background: #F4DFBB;
+  color: #0A0807;
+  border-color: #F4DFBB;
+}
+
+/* Italic Champagne Accent */
+.serif-italic {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  color: #F6C59F;
+}
+
+/* Slow Spin for Circular Badges */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* Marquee Ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Floating Ember Particles */
+@keyframes float-ember {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-28px) translateX(10px) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+.ember-particle {
+  animation: float-ember var(--duration, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Product Grid Focus Blur ("hover a card to see the bottle in its own world — the rest of the grid softly blurs") */
+.product-grid:hover .product-card:not(:hover) {
+  opacity: 0.58;
+  filter: blur(1.2px);
+  transform: scale(0.99);
+}
+
+.product-card {
+  transition: opacity 0.4s ease, filter 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+  z-index: 10;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translateY(-4px);
+}
+
+/* Subtle glass reflection for engraving text */
+.engraved-text {
+  background: linear-gradient(135deg, #FFF7E8 0%, #F4DFBB 45%, #C8A984 75%, #FFF2D8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 8px rgba(244, 223, 187, 0.2));
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0807;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(152, 137, 123, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 132, 58, 0.6);
+}

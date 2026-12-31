@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Deployment archives
+*.zip
+
+# Logs & local env
+*.log
+.env
+.env.local
+.DS_Store
+.vercel
