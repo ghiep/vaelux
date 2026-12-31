@@ -2,7 +2,7 @@ import { PRODUCTS as DEFAULT_SAMPLE_PRODUCTS } from './products';
 
 export const STORAGE_KEYS = {
   PRODUCTS: 'vaelux_products_v2',
-  SITE_MEDIA: 'vaelux_site_media_v1',
+  SITE_MEDIA: 'vaelux_site_media_v2',
   ORDERS: 'vaelux_orders_v2',
   RESELLERS: 'vaelux_resellers_v1',
   AFFILIATORS: 'vaelux_affiliators_v1',
@@ -12,9 +12,9 @@ export const STORAGE_KEYS = {
 export const SAMPLE_PRODUCTS = DEFAULT_SAMPLE_PRODUCTS;
 
 export const DEFAULT_SITE_MEDIA = {
-  heroImage: '/images/vaelux-hero-original.jpg?v=hd',
-  spotlightImage: '/images/vaelux-hero-original.jpg?v=hd',
-  newsletterImage: '/images/vaelux-hero-original.jpg?v=hd',
+  heroImage: '/images/vaelux-hero-original.jpg?v=hd2',
+  spotlightImage: '/images/vaelux-hero-original.jpg?v=hd2',
+  newsletterImage: '/images/vaelux-hero-original.jpg?v=hd2',
   engraveImage: '/images/vaelux-engrave-portrait.jpg',
 };
 
