@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ShieldCheck,
   Store,
+  Sparkles,
   ArrowRight,
   Lock,
   Mail,
@@ -15,18 +16,20 @@ export default function LoginPage({
   onLoginAdmin,
   onLoginReseller,
   onRegisterReseller,
+  onLoginAffiliator,
+  onRegisterAffiliator,
   navigate,
 }) {
-  const [role, setRole] = useState('admin'); // 'admin' | 'reseller'
-  const [mode, setMode] = useState('login'); // 'login' | 'register' (reseller only)
+  const [role, setRole] = useState('admin'); // 'admin' | 'reseller' | 'affiliator'
+  const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [email, setEmail] = useState('admin@vaelux.com');
   const [password, setPassword] = useState('vaelux2026');
   const [error, setError] = useState('');
 
-  // Reseller signup fields
+  // Registration fields (Reseller / Affiliator)
   const [regName, setRegName] = useState('');
-  const [regOwner, setRegOwner] = useState('');
-  const [regCity, setRegCity] = useState('');
+  const [regSub, setRegSub] = useState('');
+  const [regMeta, setRegMeta] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
 
@@ -37,9 +40,12 @@ export default function LoginPage({
     if (nextRole === 'admin') {
       setEmail('admin@vaelux.com');
       setPassword('vaelux2026');
-    } else {
+    } else if (nextRole === 'reseller') {
       setEmail('reseller@vaelux.com');
       setPassword('reseller2026');
+    } else {
+      setEmail('affiliator@vaelux.com');
+      setPassword('affiliator2026');
     }
   };
 
@@ -49,32 +55,48 @@ export default function LoginPage({
 
     if (role === 'admin') {
       const ok = onLoginAdmin(email.trim(), password);
-      if (!ok) {
-        setError('Email atau password Admin tidak valid.');
+      if (!ok) setError('Email atau password Admin tidak valid.');
+      return;
+    }
+
+    if (role === 'reseller') {
+      if (mode === 'login') {
+        const ok = onLoginReseller(email.trim(), password);
+        if (!ok) setError('Akun Reseller tidak ditemukan atau password salah.');
+      } else {
+        if (!regName.trim() || !regSub.trim() || !regEmail.trim() || !regPassword.trim()) {
+          setError('Mohon lengkapi semua kolom pendaftaran reseller.');
+          return;
+        }
+        const res = onRegisterReseller({
+          name: regName.trim(),
+          owner: regSub.trim(),
+          city: regMeta.trim() || 'Jakarta, Indonesia',
+          email: regEmail.trim(),
+          password: regPassword,
+        });
+        if (!res.ok) setError(res.message);
       }
       return;
     }
 
+    // Affiliator
     if (mode === 'login') {
-      const ok = onLoginReseller(email.trim(), password);
-      if (!ok) {
-        setError('Akun Reseller tidak ditemukan atau password salah.');
-      }
+      const ok = onLoginAffiliator(email.trim(), password);
+      if (!ok) setError('Akun Affiliator tidak ditemukan atau password salah.');
     } else {
-      if (!regName.trim() || !regOwner.trim() || !regEmail.trim() || !regPassword.trim()) {
-        setError('Mohon lengkapi semua kolom pendaftaran reseller.');
+      if (!regName.trim() || !regSub.trim() || !regEmail.trim() || !regPassword.trim()) {
+        setError('Mohon lengkapi semua kolom pendaftaran affiliator.');
         return;
       }
-      const res = onRegisterReseller({
+      const res = onRegisterAffiliator({
         name: regName.trim(),
-        owner: regOwner.trim(),
-        city: regCity.trim() || 'Jakarta, Indonesia',
+        handle: regSub.trim(),
+        platform: regMeta.trim() || 'TikTok & Instagram',
         email: regEmail.trim(),
         password: regPassword,
       });
-      if (!res.ok) {
-        setError(res.message);
-      }
+      if (!res.ok) setError(res.message);
     }
   };
 
@@ -97,71 +119,87 @@ export default function LoginPage({
 
           <div className="relative z-10">
             <p className="text-[10px] uppercase tracking-[0.26em] text-[#F4843A] mb-2">
-              {role === 'admin' ? 'Maison Administration' : 'Official Partner Network'}
+              {role === 'admin'
+                ? 'Maison Administration'
+                : role === 'reseller'
+                ? 'Official Reseller Network'
+                : 'Creator & Affiliate Program'}
             </p>
             <h2 className="font-serif text-4xl leading-[1.05] text-[#F4DFBB]">
               {role === 'admin' ? (
                 <>
                   Curate the <span className="serif-italic">collection.</span>
                 </>
-              ) : (
+              ) : role === 'reseller' ? (
                 <>
                   Grow with <span className="serif-italic">Vaelux.</span>
+                </>
+              ) : (
+                <>
+                  Share the <span className="serif-italic">essence.</span>
                 </>
               )}
             </h2>
             <p className="mt-3 text-xs text-[#98897B] leading-relaxed">
               {role === 'admin'
-                ? 'Kelola katalog parfum, ubah gambar produk & banner secara langsung, serta pantau pesanan pelanggan dan mitra reseller.'
-                : 'Akses harga grosir khusus mitra resmi, pesan stok langsung dari atelier, dan kelola kode referral Anda.'}
+                ? 'Kelola katalog parfum, ubah gambar produk & banner secara langsung, serta pantau pesanan, reseller, dan affiliator.'
+                : role === 'reseller'
+                ? 'Akses harga grosir khusus mitra resmi, pesan stok langsung dari atelier, dan kelola kode referral Anda.'
+                : 'Bagikan tautan khusus VAELUX di TikTok, Instagram, atau YouTube dan dapatkan komisi langsung dari setiap penjualan.'}
             </p>
           </div>
         </div>
 
         {/* Right Form Column */}
         <div className="lg:col-span-7 p-7 sm:p-10">
-          {/* Role Switcher */}
-          <div className="grid grid-cols-2 gap-2 rounded-full border border-[#F4DFBB]/14 bg-[#0A0807] p-1.5 mb-8">
-            <button
-              type="button"
-              onClick={() => switchRole('admin')}
-              className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs transition-all cursor-pointer ${
-                role === 'admin'
-                  ? 'bg-[#F4DFBB] text-[#0A0807] font-medium'
-                  : 'text-[#98897B] hover:text-[#F4DFBB]'
-              }`}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Admin Portal</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => switchRole('reseller')}
-              className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs transition-all cursor-pointer ${
-                role === 'reseller'
-                  ? 'bg-[#F4DFBB] text-[#0A0807] font-medium'
-                  : 'text-[#98897B] hover:text-[#F4DFBB]'
-              }`}
-            >
-              <Store className="w-3.5 h-3.5" />
-              <span>Reseller Portal</span>
-            </button>
+          {/* 3-Role Switcher */}
+          <div className="grid grid-cols-3 gap-1.5 rounded-full border border-[#F4DFBB]/14 bg-[#0A0807] p-1.5 mb-8">
+            {[
+              { id: 'admin', label: 'Admin', icon: ShieldCheck },
+              { id: 'reseller', label: 'Reseller', icon: Store },
+              { id: 'affiliator', label: 'Affiliator', icon: Sparkles },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => switchRole(item.id)}
+                  className={`flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs transition-all cursor-pointer ${
+                    role === item.id
+                      ? 'bg-[#F4DFBB] text-[#0A0807] font-medium'
+                      : 'text-[#98897B] hover:text-[#F4DFBB]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="mb-6">
             <h1 className="font-serif text-4xl text-[#F4DFBB]">
               {role === 'admin'
                 ? 'Admin Sign In'
+                : role === 'reseller'
+                ? mode === 'login'
+                  ? 'Reseller Sign In'
+                  : 'Daftar Reseller'
                 : mode === 'login'
-                ? 'Reseller Sign In'
-                : 'Daftar Reseller'}
+                ? 'Affiliator Sign In'
+                : 'Daftar Affiliator'}
             </h1>
             <p className="mt-1.5 text-xs text-[#98897B]">
               {role === 'admin'
                 ? 'Masuk ke dashboard manajemen produk & media VAELUX.'
+                : role === 'reseller'
+                ? mode === 'login'
+                  ? 'Masuk ke dashboard grosir & mitra resmi VAELUX.'
+                  : 'Bergabung sebagai mitra resmi VAELUX dan dapatkan diskon grosir mulai 15%.'
                 : mode === 'login'
-                ? 'Masuk ke dashboard grosir & mitra resmi VAELUX.'
-                : 'Bergabung sebagai mitra resmi VAELUX dan dapatkan diskon grosir mulai 15%.'}
+                ? 'Masuk ke dashboard affiliator untuk memantau klik, komisi, dan pencairan.'
+                : 'Daftar gratis sebagai affiliator VAELUX dan mulai hasilkan komisi 12%.'}
             </p>
           </div>
 
@@ -172,32 +210,34 @@ export default function LoginPage({
             </div>
           )}
 
-          {role === 'reseller' && mode === 'register' ? (
+          {role !== 'admin' && mode === 'register' ? (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.2em] text-[#98897B] mb-1.5">
-                    Nama Toko / Butik
+                    {role === 'reseller' ? 'Nama Toko / Butik' : 'Nama Lengkap / Brand'}
                   </label>
                   <input
                     type="text"
                     required
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
-                    placeholder="Atelier Nusantara"
+                    placeholder={
+                      role === 'reseller' ? 'Atelier Nusantara' : 'Alya Fragrance Diary'
+                    }
                     className="w-full rounded-full border border-[#F4DFBB]/20 bg-[#0A0807] px-4 py-2.5 text-sm text-[#F4DFBB] focus:border-[#F4843A] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.2em] text-[#98897B] mb-1.5">
-                    Nama Pemilik
+                    {role === 'reseller' ? 'Nama Pemilik' : 'Username / Handle Sosmed'}
                   </label>
                   <input
                     type="text"
                     required
-                    value={regOwner}
-                    onChange={(e) => setRegOwner(e.target.value)}
-                    placeholder="Budi Santoso"
+                    value={regSub}
+                    onChange={(e) => setRegSub(e.target.value)}
+                    placeholder={role === 'reseller' ? 'Budi Santoso' : '@alya.scents'}
                     className="w-full rounded-full border border-[#F4DFBB]/20 bg-[#0A0807] px-4 py-2.5 text-sm text-[#F4DFBB] focus:border-[#F4843A] focus:outline-none"
                   />
                 </div>
@@ -205,13 +245,17 @@ export default function LoginPage({
 
               <div>
                 <label className="block text-[10px] uppercase tracking-[0.2em] text-[#98897B] mb-1.5">
-                  Kota
+                  {role === 'reseller' ? 'Kota' : 'Platform Utama'}
                 </label>
                 <input
                   type="text"
-                  value={regCity}
-                  onChange={(e) => setRegCity(e.target.value)}
-                  placeholder="Bandung, Indonesia"
+                  value={regMeta}
+                  onChange={(e) => setRegMeta(e.target.value)}
+                  placeholder={
+                    role === 'reseller'
+                      ? 'Bandung, Indonesia'
+                      : 'TikTok, Instagram, YouTube'
+                  }
                   className="w-full rounded-full border border-[#F4DFBB]/20 bg-[#0A0807] px-4 py-2.5 text-sm text-[#F4DFBB] focus:border-[#F4843A] focus:outline-none"
                 />
               </div>
@@ -226,7 +270,7 @@ export default function LoginPage({
                     required
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    placeholder="partner@toko.id"
+                    placeholder="email@domain.com"
                     className="w-full rounded-full border border-[#F4DFBB]/20 bg-[#0A0807] px-4 py-2.5 text-sm text-[#F4DFBB] focus:border-[#F4843A] focus:outline-none"
                   />
                 </div>
@@ -254,7 +298,7 @@ export default function LoginPage({
               </button>
 
               <p className="text-center text-xs text-[#98897B] pt-2">
-                Sudah punya akun reseller?{' '}
+                Sudah punya akun?{' '}
                 <button
                   type="button"
                   onClick={() => {
@@ -306,14 +350,18 @@ export default function LoginPage({
                 className="btn-fire w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 text-sm cursor-pointer mt-2"
               >
                 <span>
-                  {role === 'admin' ? 'Masuk Dashboard Admin' : 'Masuk Dashboard Reseller'}
+                  {role === 'admin'
+                    ? 'Masuk Dashboard Admin'
+                    : role === 'reseller'
+                    ? 'Masuk Dashboard Reseller'
+                    : 'Masuk Dashboard Affiliator'}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              {role === 'reseller' && (
+              {role !== 'admin' && (
                 <p className="text-center text-xs text-[#98897B] pt-1">
-                  Belum terdaftar sebagai mitra?{' '}
+                  Belum terdaftar sebagai {role}?{' '}
                   <button
                     type="button"
                     onClick={() => {
@@ -322,7 +370,7 @@ export default function LoginPage({
                     }}
                     className="text-[#F4843A] hover:underline cursor-pointer"
                   >
-                    Daftar Reseller Baru
+                    Daftar {role === 'reseller' ? 'Reseller' : 'Affiliator'} Baru
                   </button>
                 </p>
               )}
@@ -335,21 +383,27 @@ export default function LoginPage({
                     Akun Demo Siap Pakai
                   </span>
                 </div>
-                {role === 'admin' ? (
-                  <div className="flex items-center justify-between text-[#98897B]">
+                <div className="text-[#98897B]">
+                  {role === 'admin' && (
                     <span>
-                      Email: <strong className="text-[#F4DFBB]">admin@vaelux.com</strong> · Pass:{' '}
-                      <strong className="text-[#F4DFBB]">vaelux2026</strong>
+                      Email: <strong className="text-[#F4DFBB]">admin@vaelux.com</strong> ·
+                      Pass: <strong className="text-[#F4DFBB]">vaelux2026</strong>
                     </span>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between text-[#98897B]">
+                  )}
+                  {role === 'reseller' && (
                     <span>
-                      Email: <strong className="text-[#F4DFBB]">reseller@vaelux.com</strong> · Pass:{' '}
-                      <strong className="text-[#F4DFBB]">reseller2026</strong>
+                      Email: <strong className="text-[#F4DFBB]">reseller@vaelux.com</strong> ·
+                      Pass: <strong className="text-[#F4DFBB]">reseller2026</strong>
                     </span>
-                  </div>
-                )}
+                  )}
+                  {role === 'affiliator' && (
+                    <span>
+                      Email:{' '}
+                      <strong className="text-[#F4DFBB]">affiliator@vaelux.com</strong> ·
+                      Pass: <strong className="text-[#F4DFBB]">affiliator2026</strong>
+                    </span>
+                  )}
+                </div>
               </div>
             </form>
           )}

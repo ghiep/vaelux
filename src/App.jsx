@@ -13,41 +13,18 @@ import ContactPage from './pages/ContactPage';
 import LoginPage from './pages/LoginPage';
 import AdminDashboard from './pages/AdminDashboard';
 import ResellerDashboard from './pages/ResellerDashboard';
-import { PRODUCTS as DEFAULT_PRODUCTS } from './data/products';
+import AffiliatorDashboard from './pages/AffiliatorDashboard';
 import {
   STORAGE_KEYS,
+  SAMPLE_PRODUCTS,
   DEFAULT_SITE_MEDIA,
   DEFAULT_RESELLERS,
+  DEFAULT_AFFILIATORS,
   DEFAULT_ORDERS,
   loadFromStorage,
   saveToStorage,
   getInitialProducts,
 } from './data/store';
-
-const INITIAL_BAG = [
-  {
-    key: 'bois-rouge|100 ml / 3.4 oz|',
-    productId: 'bois-rouge',
-    name: 'Bois Rouge',
-    image: '/images/vaelux-portrait.webp',
-    sizeLabel: '100 ml / 3.4 oz',
-    sizeShort: '100 ml',
-    price: 185,
-    quantity: 1,
-    engraving: null,
-  },
-  {
-    key: 'fumee|100 ml / 3.4 oz|',
-    productId: 'fumee',
-    name: 'Fumée',
-    image: '/images/fumee.jpg',
-    sizeLabel: '100 ml / 3.4 oz',
-    sizeShort: '100 ml',
-    price: 240,
-    quantity: 1,
-    engraving: null,
-  },
-];
 
 export default function App() {
   const [route, setRoute] = useState({ page: 'home' });
@@ -61,14 +38,16 @@ export default function App() {
   const [resellers, setResellers] = useState(() =>
     loadFromStorage(STORAGE_KEYS.RESELLERS, DEFAULT_RESELLERS)
   );
+  const [affiliators, setAffiliators] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.AFFILIATORS, DEFAULT_AFFILIATORS)
+  );
   const [auth, setAuth] = useState(() => loadFromStorage(STORAGE_KEYS.AUTH, null));
 
-  const [bag, setBag] = useState(INITIAL_BAG);
-  const [wishlist, setWishlist] = useState(['ambre-nuit', 'fumee']);
+  const [bag, setBag] = useState([]);
+  const [wishlist, setWishlist] = useState([]);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Sync persistent state to localStorage
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.PRODUCTS, products);
   }, [products]);
@@ -84,6 +63,10 @@ export default function App() {
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.RESELLERS, resellers);
   }, [resellers]);
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.AFFILIATORS, affiliators);
+  }, [affiliators]);
 
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.AUTH, auth);
@@ -115,7 +98,12 @@ export default function App() {
       (r) => r.email.toLowerCase() === email.toLowerCase() && r.password === password
     );
     if (match) {
-      setAuth({ role: 'reseller', email: match.email, resellerId: match.id, name: match.name });
+      setAuth({
+        role: 'reseller',
+        email: match.email,
+        resellerId: match.id,
+        name: match.name,
+      });
       navigate({ page: 'reseller' });
       return true;
     }
@@ -156,6 +144,60 @@ export default function App() {
     return { ok: true };
   };
 
+  const handleLoginAffiliator = (email, password) => {
+    const match = affiliators.find(
+      (a) => a.email.toLowerCase() === email.toLowerCase() && a.password === password
+    );
+    if (match) {
+      setAuth({
+        role: 'affiliator',
+        email: match.email,
+        affiliatorId: match.id,
+        name: match.name,
+      });
+      navigate({ page: 'affiliator' });
+      return true;
+    }
+    return false;
+  };
+
+  const handleRegisterAffiliator = ({ name, handle, platform, email, password }) => {
+    const exists = affiliators.some((a) => a.email.toLowerCase() === email.toLowerCase());
+    if (exists) {
+      return { ok: false, message: 'Email tersebut sudah terdaftar sebagai affiliator.' };
+    }
+    const cleanCode = `VLX-${name
+      .replace(/[^a-zA-Z0-9]/g, '')
+      .toUpperCase()
+      .slice(0, 6)}12`;
+    const newAff = {
+      id: `aff-${Date.now()}`,
+      name,
+      handle: handle.startsWith('@') ? handle : `@${handle}`,
+      platform,
+      email,
+      password,
+      affiliateCode: cleanCode,
+      commissionRate: 12,
+      clicks: 0,
+      conversions: 0,
+      balance: 0,
+      totalEarned: 0,
+      status: 'Active',
+      joinedAt: new Date().toISOString().slice(0, 10),
+      payouts: [],
+    };
+    setAffiliators((prev) => [newAff, ...prev]);
+    setAuth({
+      role: 'affiliator',
+      email: newAff.email,
+      affiliatorId: newAff.id,
+      name: newAff.name,
+    });
+    navigate({ page: 'affiliator' });
+    return { ok: true };
+  };
+
   const handleLogout = () => {
     setAuth(null);
     navigate({ page: 'login' });
@@ -174,11 +216,15 @@ export default function App() {
     setProducts((prev) => prev.filter((p) => p.id !== productId));
   };
 
-  const handleResetProducts = () => {
-    setProducts(DEFAULT_PRODUCTS);
+  const handleLoadSampleProducts = () => {
+    setProducts(SAMPLE_PRODUCTS);
   };
 
-  // Orders & Reseller Tier handlers
+  const handleClearProducts = () => {
+    setProducts([]);
+  };
+
+  // Orders, Reseller & Affiliator handlers
   const handleRecordCustomerOrder = ({ orderRef, customerName, email, items, total }) => {
     const newOrder = {
       id: orderRef,
@@ -218,6 +264,48 @@ export default function App() {
   const handleUpdateResellerTier = (resellerId, tier, discount) => {
     setResellers((prev) =>
       prev.map((r) => (r.id === resellerId ? { ...r, tier, discount } : r))
+    );
+  };
+
+  const handleUpdateAffiliatorRate = (affId, rate) => {
+    setAffiliators((prev) =>
+      prev.map((a) => (a.id === affId ? { ...a, commissionRate: rate } : a))
+    );
+  };
+
+  const handleRequestAffiliatorPayout = (affId, amount, method) => {
+    const payout = {
+      id: `PAY-${Math.floor(1000 + Math.random() * 9000)}`,
+      amount,
+      method,
+      status: 'Pending',
+      date: new Date().toISOString().slice(0, 10),
+    };
+    setAffiliators((prev) =>
+      prev.map((a) =>
+        a.id === affId
+          ? {
+              ...a,
+              balance: Math.max(0, (a.balance || 0) - amount),
+              payouts: [payout, ...(a.payouts || [])],
+            }
+          : a
+      )
+    );
+  };
+
+  const handleApproveAffiliatorPayout = (affId, payoutId) => {
+    setAffiliators((prev) =>
+      prev.map((a) =>
+        a.id === affId
+          ? {
+              ...a,
+              payouts: (a.payouts || []).map((p) =>
+                p.id === payoutId ? { ...p, status: 'Paid' } : p
+              ),
+            }
+          : a
+      )
     );
   };
 
@@ -288,8 +376,13 @@ export default function App() {
     auth?.role === 'reseller'
       ? resellers.find((r) => r.email === auth.email) || resellers[0]
       : null;
+  const currentAffiliator =
+    auth?.role === 'affiliator'
+      ? affiliators.find((a) => a.email === auth.email) || affiliators[0]
+      : null;
 
-  const isDashboardRoute = route.page === 'admin' || route.page === 'reseller';
+  const isDashboardRoute =
+    route.page === 'admin' || route.page === 'reseller' || route.page === 'affiliator';
 
   return (
     <div className="min-h-screen bg-[#0A0807] text-[#F4DFBB] flex flex-col">
@@ -371,6 +464,8 @@ export default function App() {
             onLoginAdmin={handleLoginAdmin}
             onLoginReseller={handleLoginReseller}
             onRegisterReseller={handleRegisterReseller}
+            onLoginAffiliator={handleLoginAffiliator}
+            onRegisterAffiliator={handleRegisterAffiliator}
             navigate={navigate}
           />
         )}
@@ -382,12 +477,16 @@ export default function App() {
               siteMedia={siteMedia}
               orders={orders}
               resellers={resellers}
+              affiliators={affiliators}
               onSaveProduct={handleSaveProduct}
               onDeleteProduct={handleDeleteProduct}
-              onResetProducts={handleResetProducts}
+              onLoadSampleProducts={handleLoadSampleProducts}
+              onClearProducts={handleClearProducts}
               onUpdateSiteMedia={setSiteMedia}
               onUpdateOrderStatus={handleUpdateOrderStatus}
               onUpdateResellerTier={handleUpdateResellerTier}
+              onUpdateAffiliatorRate={handleUpdateAffiliatorRate}
+              onApproveAffiliatorPayout={handleApproveAffiliatorPayout}
               onLogout={handleLogout}
               navigate={navigate}
             />
@@ -396,6 +495,8 @@ export default function App() {
               onLoginAdmin={handleLoginAdmin}
               onLoginReseller={handleLoginReseller}
               onRegisterReseller={handleRegisterReseller}
+              onLoginAffiliator={handleLoginAffiliator}
+              onRegisterAffiliator={handleRegisterAffiliator}
               navigate={navigate}
             />
           ))}
@@ -415,6 +516,28 @@ export default function App() {
               onLoginAdmin={handleLoginAdmin}
               onLoginReseller={handleLoginReseller}
               onRegisterReseller={handleRegisterReseller}
+              onLoginAffiliator={handleLoginAffiliator}
+              onRegisterAffiliator={handleRegisterAffiliator}
+              navigate={navigate}
+            />
+          ))}
+
+        {route.page === 'affiliator' &&
+          (auth?.role === 'affiliator' && currentAffiliator ? (
+            <AffiliatorDashboard
+              affiliator={currentAffiliator}
+              products={products}
+              onRequestPayout={handleRequestAffiliatorPayout}
+              onLogout={handleLogout}
+              navigate={navigate}
+            />
+          ) : (
+            <LoginPage
+              onLoginAdmin={handleLoginAdmin}
+              onLoginReseller={handleLoginReseller}
+              onRegisterReseller={handleRegisterReseller}
+              onLoginAffiliator={handleLoginAffiliator}
+              onRegisterAffiliator={handleRegisterAffiliator}
               navigate={navigate}
             />
           ))}

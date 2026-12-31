@@ -226,8 +226,20 @@ export default function ResellerDashboard({
         ============================================================ */}
         {tab === 'catalog' && (
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {products.map((product) => {
+            <div className="lg:col-span-8">
+              {products.length === 0 ? (
+                <div className="rounded-xl border border-[#F4DFBB]/12 bg-[#0F0B09] p-12 text-center">
+                  <p className="font-serif text-3xl text-[#F4DFBB]">
+                    Katalog Grosir Sedang Disiapkan
+                  </p>
+                  <p className="mt-2 text-xs text-[#98897B] max-w-md mx-auto">
+                    Begitu Admin VAELUX menambahkan parfum di Dashboard Admin, seluruh daftar
+                    produk dengan diskon grosir {discount}% otomatis muncul di sini.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {products.map((product) => {
                 const wsPrice = getWholesalePrice(product.price);
                 return (
                   <div
@@ -287,6 +299,8 @@ export default function ResellerDashboard({
                   </div>
                 );
               })}
+                </div>
+              )}
             </div>
 
             {/* Right Sticky Wholesale PO Summary */}

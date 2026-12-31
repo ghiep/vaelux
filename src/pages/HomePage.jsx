@@ -323,19 +323,42 @@ export default function HomePage({
             />
           </div>
 
-          {/* Six Fragrances Interactive Grid */}
-          <div className="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {sixPerfumes.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                isWishlisted={wishlist.includes(product.id)}
-                onToggleWishlist={onToggleWishlist}
-                onAddToBag={onAddToBag}
-                onOpenProduct={(id) => navigate({ page: 'product', id })}
-              />
-            ))}
-          </div>
+          {/* Interactive Fragrances Grid (or clean empty state until Admin adds products) */}
+          {sixPerfumes.length === 0 ? (
+            <div className="rounded-xl border border-[#F4DFBB]/14 bg-[#0D0A09] py-16 px-6 text-center">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#F4843A] mb-2">
+                Coming Soon · Atelier Grasse
+              </p>
+              <h3 className="font-serif text-4xl text-[#F4DFBB]">
+                Koleksi Parfum <span className="serif-italic">Sedang Disiapkan</span>
+              </h3>
+              <p className="mt-3 text-xs text-[#98897B] max-w-md mx-auto">
+                Tambahkan koleksi parfum VAELUX Anda kapan saja melalui Dashboard Admin — setiap
+                produk yang ditambahkan akan langsung tampil di sini.
+              </p>
+              <button
+                type="button"
+                onClick={() => navigate({ page: 'login' })}
+                className="btn-ghost mt-6 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs cursor-pointer"
+              >
+                <span>Buka Portal Admin</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <div className="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {sixPerfumes.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isWishlisted={wishlist.includes(product.id)}
+                  onToggleWishlist={onToggleWishlist}
+                  onAddToBag={onAddToBag}
+                  onOpenProduct={(id) => navigate({ page: 'product', id })}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

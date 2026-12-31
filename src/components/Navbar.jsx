@@ -173,10 +173,12 @@ export default function Navbar({
                       ? 'admin'
                       : auth?.role === 'reseller'
                       ? 'reseller'
+                      : auth?.role === 'affiliator'
+                      ? 'affiliator'
                       : 'login',
                 })
               }
-              aria-label="Admin & Reseller Portal"
+              aria-label="Admin, Reseller & Affiliator Portal"
               className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors cursor-pointer ${
                 auth
                   ? 'border border-[#F4843A]/50 bg-[#F4843A]/15 text-[#F4DFBB]'
@@ -189,6 +191,8 @@ export default function Navbar({
                   ? 'Admin'
                   : auth?.role === 'reseller'
                   ? 'Reseller'
+                  : auth?.role === 'affiliator'
+                  ? 'Affiliator'
                   : 'Portal'}
               </span>
             </button>
@@ -262,6 +266,8 @@ export default function Navbar({
                       ? 'admin'
                       : auth?.role === 'reseller'
                       ? 'reseller'
+                      : auth?.role === 'affiliator'
+                      ? 'affiliator'
                       : 'login',
                 });
               }}
@@ -271,7 +277,9 @@ export default function Navbar({
                 ? 'Admin Dashboard'
                 : auth?.role === 'reseller'
                 ? 'Reseller Portal'
-                : 'Admin & Reseller'}
+                : auth?.role === 'affiliator'
+                ? 'Affiliator Portal'
+                : 'Portal Login'}
             </button>
           </div>
           <div className="mt-12 pt-8 border-t border-[#F4DFBB]/10 text-xs text-[#98897B] space-y-2">

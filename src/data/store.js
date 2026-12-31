@@ -1,12 +1,15 @@
-import { PRODUCTS as DEFAULT_PRODUCTS } from './products';
+import { PRODUCTS as DEFAULT_SAMPLE_PRODUCTS } from './products';
 
 export const STORAGE_KEYS = {
-  PRODUCTS: 'vaelux_products_v1',
+  PRODUCTS: 'vaelux_products_v2',
   SITE_MEDIA: 'vaelux_site_media_v1',
-  ORDERS: 'vaelux_orders_v1',
+  ORDERS: 'vaelux_orders_v2',
   RESELLERS: 'vaelux_resellers_v1',
+  AFFILIATORS: 'vaelux_affiliators_v1',
   AUTH: 'vaelux_auth_v1',
 };
+
+export const SAMPLE_PRODUCTS = DEFAULT_SAMPLE_PRODUCTS;
 
 export const DEFAULT_SITE_MEDIA = {
   heroImage: '/images/vaelux-hero-original.jpg?v=hd',
@@ -60,35 +63,48 @@ export const DEFAULT_RESELLERS = [
   },
 ];
 
-export const DEFAULT_ORDERS = [
+export const DEFAULT_AFFILIATORS = [
   {
-    id: 'VLX-849201',
-    type: 'Customer',
-    customerName: 'Elena Laurent',
-    email: 'elena.laurent@vaelux.com',
-    items: [
-      { name: 'Bois Rouge', size: '100 ml', qty: 1, price: 185 },
-      { name: 'Fumée', size: '100 ml', qty: 1, price: 240 },
+    id: 'aff-1',
+    name: 'Alya Fragrance Diary',
+    handle: '@alya.scents',
+    email: 'affiliator@vaelux.com',
+    password: 'affiliator2026',
+    platform: 'TikTok & Instagram',
+    affiliateCode: 'VLX-ALYA12',
+    commissionRate: 12,
+    clicks: 486,
+    conversions: 19,
+    balance: 418,
+    totalEarned: 920,
+    status: 'Active',
+    joinedAt: '2026-05-10',
+    payouts: [
+      { id: 'PAY-1042', amount: 502, method: 'BCA ···· 4821', status: 'Paid', date: '2026-12-01' },
     ],
-    total: 425,
-    status: 'Processing',
-    date: '2026-12-20',
   },
   {
-    id: 'VLX-WS-3012',
-    type: 'Reseller',
-    resellerEmail: 'reseller@vaelux.com',
-    customerName: 'Atelier Lumière Jakarta',
-    email: 'reseller@vaelux.com',
-    items: [
-      { name: 'Bois Rouge', size: '30 ml', qty: 10, price: 71 },
-      { name: 'Ambre Nuit', size: '100 ml', qty: 5, price: 158 },
+    id: 'aff-2',
+    name: 'Dimas Perfume Review',
+    handle: '@dimasparfum',
+    email: 'dimas@creator.id',
+    password: 'affiliator2026',
+    platform: 'YouTube & TikTok',
+    affiliateCode: 'VLX-DIMAS15',
+    commissionRate: 15,
+    clicks: 1024,
+    conversions: 41,
+    balance: 785,
+    totalEarned: 2150,
+    status: 'Active',
+    joinedAt: '2026-02-18',
+    payouts: [
+      { id: 'PAY-1019', amount: 1365, method: 'Mandiri ···· 9012', status: 'Paid', date: '2026-11-28' },
     ],
-    total: 1500,
-    status: 'Shipped',
-    date: '2026-12-18',
   },
 ];
+
+export const DEFAULT_ORDERS = [];
 
 export function loadFromStorage(key, fallback) {
   try {
@@ -109,12 +125,15 @@ export function saveToStorage(key, value) {
   }
 }
 
+/**
+ * Default catalog starts empty so Admin can add their own products cleanly.
+ */
 export function getInitialProducts() {
-  return loadFromStorage(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
+  return loadFromStorage(STORAGE_KEYS.PRODUCTS, []);
 }
 
 /**
- * Compresses an uploaded image file into a crisp Data URL (max 1100px wide, JPEG 0.85)
+ * Compresses an uploaded image file into a crisp Data URL (max 1100px wide, JPEG 0.86)
  * so it stores reliably in localStorage without hitting browser quota limits.
  */
 export function readImageFileAsDataUrl(file) {

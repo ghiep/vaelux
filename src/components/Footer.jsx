@@ -136,7 +136,7 @@ export default function Footer({ navigate, siteMedia }) {
                   onClick={() => navigate({ page: 'login' })}
                   className="text-[#F4843A] hover:underline transition-colors cursor-pointer"
                 >
-                  Admin & Reseller Portal
+                  Admin, Reseller & Affiliator
                 </button>
               </li>
             </ul>

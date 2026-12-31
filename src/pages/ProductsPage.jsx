@@ -192,7 +192,27 @@ export default function ProductsPage({
         </div>
 
         {/* Product Grid with Focus Blur Effect */}
-        {filteredProducts.length === 0 ? (
+        {products.length === 0 ? (
+          <div className="rounded-xl border border-[#F4DFBB]/14 bg-[#0D0A09] py-24 px-6 text-center">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#F4843A] mb-3">
+              VAELUX Collection
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#F4DFBB]">
+              Koleksi Parfum <span className="serif-italic">Sedang Disiapkan</span>
+            </h2>
+            <p className="mt-3 text-xs sm:text-sm text-[#98897B] max-w-md mx-auto leading-relaxed">
+              Belum ada parfum yang ditampilkan saat ini. Admin dapat langsung menambahkan
+              produk, mengatur harga, dan mengunggah foto botol melalui Portal Admin.
+            </p>
+            <button
+              type="button"
+              onClick={() => navigate({ page: 'login' })}
+              className="btn-fire mt-7 inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs cursor-pointer"
+            >
+              <span>Kelola Produk di Portal Admin →</span>
+            </button>
+          </div>
+        ) : filteredProducts.length === 0 ? (
           <div className="rounded-xl border border-[#F4DFBB]/12 bg-[#0D0A09] py-20 text-center">
             <p className="font-serif text-3xl text-[#F4DFBB]">
               No accords match your search

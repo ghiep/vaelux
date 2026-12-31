@@ -21,7 +21,7 @@ const FONT_STYLES = [
 ];
 
 export default function EngravePage({
-  products = PRODUCTS,
+  products = [],
   siteMedia,
   initialProduct = 'bois-rouge',
   initialLine1 = '',
@@ -30,7 +30,9 @@ export default function EngravePage({
   navigate,
   onAddToBag,
 }) {
-  const engravableProducts = products.filter((p) => p.engravable);
+  const engravableFromStore = products.filter((p) => p.engravable);
+  const engravableProducts =
+    engravableFromStore.length > 0 ? engravableFromStore : [PRODUCTS[0]];
 
   const [selectedId, setSelectedId] = useState(
     engravableProducts.some((p) => p.id === initialProduct)
